@@ -1,0 +1,6 @@
+Neverapp usa estas piezas de otras personas, con su permiso:
+
+- zxing-wasm 3.1.9 (Ze-Zheng Wu, licencia MIT), que lleva dentro zxing-cpp (Axel Waggershauser y otros, licencia Apache 2.0): lee los códigos.
+- qrcode-generator (Kazuhiko Arase, licencia MIT): dibuja el código de la invitación. «QR Code» es marca registrada de DENSO WAVE INCORPORATED.
+- Letras Fredoka (The Fredoka Project Authors), Nunito (The Nunito Project Authors) y Sora (The Sora Project Authors), licencia SIL Open Font 1.1.
+- Nombres de los productos: Open Food Facts, licencia ODbL. https://es.openfoodfacts.org

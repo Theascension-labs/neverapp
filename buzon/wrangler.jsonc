@@ -1,0 +1,12 @@
+{
+  // Cómo se sube el buzón a Cloudflare (plan gratuito): sin registros y sin ajustes secretos.
+  "name": "neverapp-buzon",
+  "main": "buzon.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "ORIGENES": "https://neverapp.theascension-group.com" },
+  "durable_objects": { "bindings": [{ "name": "CASAS", "class_name": "Casa" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Casa"] }]
+}

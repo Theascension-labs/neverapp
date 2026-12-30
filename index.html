@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-kYuPLpy7upawRvhnudyrI+BJV1l1Ugs0dQYjj7VENJY='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://neverapp-buzon.bycash-app.workers.dev https://world.openfoodfacts.org; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neverapp</title>
+<meta name="description" content="Lo que hay en tu nevera y lo que falta, en el móvil. Escanea la compra, apunta de viva voz y comparte la lista con tu casa. Gratis y sin cuentas.">
+<meta name="theme-color" content="#F6F1E8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Neverapp">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neverapp">
+<meta property="og:description" content="Lo que hay en casa y lo que falta, en el móvil de todos.">
+<meta property="og:image" content="https://neverapp.theascension-group.com/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="apple-touch-icon" href="icono-180.png">
+<script>
+// Con una invitación en la dirección no se pone el manifiesto: así el icono de la pantalla de inicio se guarda la invitación.
+if (!/unirse=/.test(location.hash)) { const m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m); }
+</script>
+<link rel="preload" href="letras/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<noscript>Neverapp necesita JavaScript para abrir la nevera.</noscript>
+<header class="cab" id="cab"></header>
+
+<main>
+  <!-- Inicio: la cocina con la nevera -->
+  <section class="pantalla cocina" id="p-inicio">
+    <div id="inicioHoy"></div>
+    <div class="puertas" id="puertas" role="group" aria-label="Qué quieres ver"></div>
+    <div id="neveraCaja"></div>
+  </section>
+
+  <!-- Apuntar lo que hay: escanear, decirlo o una foto -->
+  <section class="pantalla" id="p-foto" hidden>
+    <div id="fotoCab"></div>
+    <div class="visor camara" id="camaraCaja" hidden>
+      <video id="video" playsinline muted autoplay></video>
+      <div class="marco" id="marco" aria-hidden="true"><i></i></div>
+      <p class="visor-txt" id="visorTxt" role="status"></p>
+      <button class="linterna" data-accion="linterna" id="linterna" aria-label="Linterna" aria-pressed="false" hidden></button>
+    </div>
+    <div id="fotoCuerpo"></div>
+  </section>
+
+  <!-- La compra -->
+  <section class="pantalla" id="p-compra" hidden>
+    <div id="compraCab"></div>
+    <form class="anadir" id="formAnadir" autocomplete="off">
+      <input id="inAnadir" placeholder="Pan, 2 leches y tomates" aria-label="Añadir a la lista" enterkeyhint="done" autocapitalize="sentences">
+      <button type="submit">Añadir</button>
+    </form>
+    <div class="sugerencias" id="compraSug"></div>
+    <div id="compraLista"></div>
+  </section>
+
+  <!-- Favoritos -->
+  <section class="pantalla" id="p-favoritos" hidden>
+    <div id="favCuerpo"></div>
+    <div class="nuevo-fav">
+      <h2>Añadir un favorito</h2>
+      <form class="anadir" id="formFav" autocomplete="off">
+        <input id="inFav" placeholder="Algo que no puede faltar" aria-label="Nuevo favorito" list="nombresCasa" enterkeyhint="done" autocapitalize="sentences">
+        <button type="submit">Añadir</button>
+      </form>
+      <div class="sugerencias" id="favSug"></div>
+    </div>
+  </section>
+
+  <!-- Historial de fotos -->
+  <section class="pantalla" id="p-fotos" hidden>
+    <div id="fotosCuerpo"></div>
+  </section>
+
+  <!-- Tu casa -->
+  <section class="pantalla" id="p-casa" hidden>
+    <div id="casaCuerpo"></div>
+  </section>
+</main>
+
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
+
+<div class="hoja" id="hoja" hidden>
+  <div class="hoja-fondo" data-accion="cerrar-hoja"></div>
+  <div class="hoja-panel" tabindex="-1" role="dialog" aria-modal="true" aria-label="Detalle">
+    <button class="hoja-x" data-accion="cerrar-hoja" aria-label="Cerrar" id="hojaX"></button>
+    <div id="hojaCuerpo"></div>
+  </div>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<div class="capa-menu" id="capaMenu" hidden><div class="fondo" id="menuFondo"></div></div>
+<datalist id="nombresCasa"></datalist>
+
+<input type="file" id="inCamara" accept="image/*" capture="environment" hidden>
+<input type="file" id="inGaleria" accept="image/*" multiple hidden>
+<input type="file" id="inCodigo" accept="image/*" capture="environment" hidden>
+<input type="file" id="inCopia" accept=".json,application/json" hidden>
+
+<script src="libs/qrcode.js"></script>
+<script src="dibujos.js"></script>
+<script src="palabras.js"></script>
+<script src="datos.js"></script>
+<script src="avisos.js"></script>
+<script src="escaner.js"></script>
+<script src="app.js"></script>
+<script src="gestos.js"></script>
+</body>
+</html>

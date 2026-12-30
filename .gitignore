@@ -1,0 +1,9 @@
+.env
+.env.*
+.dev.vars
+.wrangler/
+node_modules/
+*.pem
+*.key
+.DS_Store
+Thumbs.db
